@@ -12,7 +12,6 @@ const CLEANUP_HASH = true;
 
 // Bulletproof modal trigger function
 const triggerModal = () => {
-  console.log('Triggering modal...');
   showContact.set(true);
   
   // Clean hash after modal is definitely open
@@ -119,7 +118,6 @@ onMounted(() => {
           href?.endsWith("#book-me") ||
           link.getAttribute('href')?.includes('#book-me')) {
         
-        console.log('Book-me link clicked:', href);
         e.preventDefault();
         e.stopPropagation();
         
@@ -132,7 +130,6 @@ onMounted(() => {
   // Handle hash changes (when someone navigates directly to #book-me)
   const handleHashChange = () => {
     const hash = window.location.hash.toLowerCase();
-    console.log('Hash changed to:', hash);
     
     if (hash === "#book-me") {
       triggerModal();
@@ -142,7 +139,6 @@ onMounted(() => {
   // Handle initial page load with hash
   const handleInitialHash = () => {
     const hash = window.location.hash.toLowerCase();
-    console.log('Initial hash:', hash);
     
     if (hash === "#book-me") {
       // Small delay to ensure everything is loaded
@@ -171,14 +167,12 @@ onMounted(() => {
 
 /* WATCH FOR MODAL STATE CHANGES */
 watch(showContact, (val) => {
-  console.log('Modal state changed:', val);
   
   // Only clean hash if modal is opening and hash exists
   if (val && CLEANUP_HASH && window.location.hash === "#book-me") {
     // Double-check after a delay
     setTimeout(() => {
       if (showContact.get() && window.location.hash === "#book-me") {
-        console.log('Cleaning hash...');
         window.history.replaceState(
           null,
           '',
@@ -189,23 +183,6 @@ watch(showContact, (val) => {
   }
 });
 
-/* PERIODIC HASH CHECKER (NUCLEAR OPTION) */
-// This runs every 2 seconds to catch any missed #book-me hashes
-let hashChecker;
-onMounted(() => {
-  hashChecker = setInterval(() => {
-    if (window.location.hash === "#book-me" && !showContact.get()) {
-      console.log('Periodic hash check found #book-me, triggering modal');
-      triggerModal();
-    }
-  }, 2000);
-});
-
-onUnmounted(() => {
-  if (hashChecker) {
-    clearInterval(hashChecker);
-  }
-});
 
 /* CREDITS, PLEASE LEAVE THIS IN PLACE */
 watch(width, (val) => {

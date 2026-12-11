@@ -22,11 +22,13 @@ const m2dxOptions = {
 };
 
 export default defineConfig({
-  site: "https://brunorassat-portfolio.netlify.app",
+  site: "https://www.brunorassat.com",
   integrations: [
     icon(),
     mdx({}),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes("/admin") && !page.includes("/images/"),
+    }),
     tailwind(),
     vue({
       appEntrypoint: "/src/pages/_app"

@@ -18,10 +18,11 @@ const searchImage = !!thumbnail
   ? await importImage(`${thumbnail}?w=120&h=120&ar=1&position=entropy`)
   : null;
 const socialImage = !!thumbnail
-  ? await importImage(`${thumbnail}?w=1200&h=630&ar=1&position=entropy`)
+  ? await importImage(`${thumbnail}?w=1200&h=630&format=jpg&position=entropy`)
   : null;
 
 const pageTitle = `${title} | ${data.sitename}`;
+const socialImageUrl = socialImage ? new URL(socialImage, Astro.site).href : null;
 ---
 
 <!-- Global Metadata -->
@@ -49,17 +50,17 @@ const pageTitle = `${title} | ${data.sitename}`;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<!-- {socialImage && <meta property="og:image" content={socialImage} />} -->
+{socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<!-- {socialImage && <meta property="twitter:image" content={socialImage} />} -->
+{socialImageUrl && <meta property="twitter:image" content={socialImageUrl} />}
 
 <script is:inline>
   const setDarkMode = () => {
